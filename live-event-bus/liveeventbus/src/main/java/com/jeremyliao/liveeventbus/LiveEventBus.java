@@ -1,6 +1,7 @@
 package com.jeremyliao.liveeventbus;
 
-import android.support.annotation.NonNull;
+
+import androidx.annotation.NonNull;
 
 import com.jeremyliao.liveeventbus.core.Config;
 import com.jeremyliao.liveeventbus.core.LiveEvent;

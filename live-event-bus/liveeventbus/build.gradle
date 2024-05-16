@@ -2,11 +2,14 @@ apply plugin: 'com.android.library'
 
 
 android {
-    compileSdkVersion 27
+
+    namespace "com.jeremyliao.liveeventbus"
+
+    compileSdk 34
 
     defaultConfig {
         minSdkVersion 14
-        targetSdkVersion 27
+        targetSdkVersion 34
         versionCode 1
         versionName "1.0"
     }
@@ -21,6 +24,7 @@ android {
 }
 
 dependencies {
-    implementation "android.arch.lifecycle:extensions:1.1.1"
-    implementation "android.arch.lifecycle:livedata:1.1.1"
+    implementation libs.lifecycle.extensions
+    implementation libs.lifecycle.livedata
+    implementation libs.core
 }

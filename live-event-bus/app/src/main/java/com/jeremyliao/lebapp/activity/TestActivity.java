@@ -1,10 +1,12 @@
 package com.jeremyliao.lebapp.activity;
 
-import android.arch.lifecycle.Observer;
 import android.content.Intent;
 import android.os.Bundle;
-import android.support.annotation.Nullable;
-import android.support.v7.app.AppCompatActivity;
+
+import androidx.annotation.Nullable;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.lifecycle.LifecycleOwner;
+import androidx.lifecycle.Observer;
 
 import com.jeremyliao.liveeventbus.LiveEventBus;
 
@@ -32,7 +34,7 @@ public class TestActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         LiveEventBus
                 .get(KEY_TEST_OBSERVE, String.class)
-                .observe(this, new Observer<String>() {
+                .observe((LifecycleOwner) this, new Observer<String>() {
                     @Override
                     public void onChanged(@Nullable String s) {
                         strResult = s;
@@ -43,7 +45,7 @@ public class TestActivity extends AppCompatActivity {
                 .observeForever(observer);
         LiveEventBus
                 .get(KEY_TEST_MULTI_THREAD_POST, String.class)
-                .observe(this, new Observer<String>() {
+                .observe((LifecycleOwner) this, new Observer<String>() {
                     @Override
                     public void onChanged(@Nullable String s) {
                         receiveCount++;
@@ -51,7 +53,7 @@ public class TestActivity extends AppCompatActivity {
                 });
         LiveEventBus
                 .get(KEY_TEST_BROADCAST_VALUE, String.class)
-                .observe(this, new Observer<String>() {
+                .observe((LifecycleOwner) this, new Observer<String>() {
                     @Override
                     public void onChanged(@Nullable String s) {
                         strResult = s;
@@ -64,7 +66,7 @@ public class TestActivity extends AppCompatActivity {
         LiveEventBus.get(KEY_TEST_MSG_SET_BEFORE_ON_CREATE, String.class).post("msg_set_before");
         LiveEventBus
                 .get(KEY_TEST_MSG_SET_BEFORE_ON_CREATE, String.class)
-                .observe(this, new Observer<String>() {
+                .observe((LifecycleOwner) this, new Observer<String>() {
                     @Override
                     public void onChanged(@Nullable String s) {
                         receiveMsgSetBeforeOnCreate = true;

@@ -1,13 +1,15 @@
 package com.jeremyliao.lebapp;
 
-import android.arch.lifecycle.Observer;
 import android.content.Intent;
-import android.databinding.DataBindingUtil;
 import android.os.Bundle;
 import android.os.Handler;
-import android.support.annotation.Nullable;
-import android.support.v7.app.AppCompatActivity;
 import android.widget.Toast;
+
+import androidx.annotation.Nullable;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.databinding.DataBindingUtil;
+import androidx.lifecycle.LifecycleOwner;
+import androidx.lifecycle.Observer;
 
 import com.jeremyliao.lebapp.activity.ObserverActiveLevelActivity;
 import com.jeremyliao.lebapp.activity.PostDelayActivity;
@@ -58,7 +60,7 @@ public class LiveEventBusDemo extends AppCompatActivity {
         binding.setLifecycleOwner(this);
         LiveEventBus
                 .get(KEY_TEST_OBSERVE, String.class)
-                .observe(this, new Observer<String>() {
+                .observe((LifecycleOwner) this, new Observer<String>() {
                     @Override
                     public void onChanged(@Nullable String s) {
                         Toast.makeText(LiveEventBusDemo.this, s, Toast.LENGTH_SHORT).show();
@@ -69,7 +71,7 @@ public class LiveEventBusDemo extends AppCompatActivity {
                 .observeForever(observer);
         LiveEventBus
                 .get(KEY_TEST_CLOSE_ALL_PAGE, Boolean.class)
-                .observe(this, new Observer<Boolean>() {
+                .observe((LifecycleOwner) this, new Observer<Boolean>() {
                     @Override
                     public void onChanged(@Nullable Boolean b) {
                         if (b) {
@@ -79,7 +81,7 @@ public class LiveEventBusDemo extends AppCompatActivity {
                 });
         LiveEventBus
                 .get(KEY_TEST_MULTI_THREAD_POST, String.class)
-                .observe(this, new Observer<String>() {
+                .observe((LifecycleOwner) this, new Observer<String>() {
                     @Override
                     public void onChanged(@Nullable String s) {
                         receiveCount++;
@@ -87,7 +89,7 @@ public class LiveEventBusDemo extends AppCompatActivity {
                 });
         LiveEventBus
                 .get(KEY_TEST_ACTIVE_LEVEL, String.class)
-                .observe(this, new Observer<String>() {
+                .observe((LifecycleOwner) this, new Observer<String>() {
                     @Override
                     public void onChanged(@Nullable String s) {
                         Toast.makeText(LiveEventBusDemo.this, "Receive message: " + s,
@@ -96,7 +98,7 @@ public class LiveEventBusDemo extends AppCompatActivity {
                 });
         LiveEventBus
                 .get(KEY_TEST_ACTIVE_LEVEL_SINGLE, String.class)
-                .observe(this, new Observer<String>() {
+                .observe((LifecycleOwner) this, new Observer<String>() {
                     @Override
                     public void onChanged(@Nullable String s) {
                         Toast.makeText(LiveEventBusDemo.this, "Receive message: " + s,
@@ -105,7 +107,7 @@ public class LiveEventBusDemo extends AppCompatActivity {
                 });
         LiveEventBus
                 .get(KEY_TEST_DELAY_LIFE, String.class)
-                .observe(this, new Observer<String>() {
+                .observe((LifecycleOwner) this, new Observer<String>() {
                     @Override
                     public void onChanged(@Nullable String s) {
                         Toast.makeText(LiveEventBusDemo.this, "Receive message: " + s,
@@ -113,7 +115,7 @@ public class LiveEventBusDemo extends AppCompatActivity {
                     }
                 });
         LiveEventBus.get(DemoEvent.class)
-                .observe(this, new Observer<DemoEvent>() {
+                .observe((LifecycleOwner) this, new Observer<DemoEvent>() {
                     @Override
                     public void onChanged(@Nullable DemoEvent demoEvent) {
                         Toast.makeText(LiveEventBusDemo.this, "Receive message: " +
@@ -129,7 +131,7 @@ public class LiveEventBusDemo extends AppCompatActivity {
         //然后订阅这个消息
         LiveEventBus
                 .get(KEY_TEST_MSG_SET_BEFORE_ON_CREATE, String.class)
-                .observe(this, new Observer<String>() {
+                .observe((LifecycleOwner) this, new Observer<String>() {
                     @Override
                     public void onChanged(@Nullable String s) {
                         Toast.makeText(LiveEventBusDemo.this, s, Toast.LENGTH_SHORT).show();
@@ -201,7 +203,7 @@ public class LiveEventBusDemo extends AppCompatActivity {
         //然后订阅这个消息
         LiveEventBus
                 .get(randomKey, String.class)
-                .observe(this, new Observer<String>() {
+                .observe((LifecycleOwner) this, new Observer<String>() {
                     @Override
                     public void onChanged(@Nullable String s) {
                         Toast.makeText(LiveEventBusDemo.this, s, Toast.LENGTH_SHORT).show();

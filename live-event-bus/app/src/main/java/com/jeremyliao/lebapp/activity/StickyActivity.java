@@ -1,10 +1,12 @@
 package com.jeremyliao.lebapp.activity;
 
-import android.arch.lifecycle.Observer;
-import android.databinding.DataBindingUtil;
 import android.os.Bundle;
-import android.support.annotation.Nullable;
-import android.support.v7.app.AppCompatActivity;
+
+import androidx.annotation.Nullable;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.databinding.DataBindingUtil;
+import androidx.lifecycle.LifecycleOwner;
+import androidx.lifecycle.Observer;
 
 import com.jeremyliao.lebapp.LiveEventBusDemo;
 import com.jeremyliao.lebapp.R;
@@ -29,7 +31,7 @@ public class StickyActivity extends AppCompatActivity {
         binding.setLifecycleOwner(this);
         LiveEventBus
                 .get(LiveEventBusDemo.KEY_TEST_STICKY, String.class)
-                .observeSticky(this, new Observer<String>() {
+                .observeSticky((LifecycleOwner) this, new Observer<String>() {
                     @Override
                     public void onChanged(@Nullable String s) {
                         binding.tvSticky1.setText("observeSticky注册的观察者收到消息: " + s);
