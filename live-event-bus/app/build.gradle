@@ -1,11 +1,13 @@
 apply plugin: 'com.android.application'
 
 android {
-    compileSdkVersion 27
+
+    namespace "com.jeremyliao.lebapp"
+    compileSdkVersion 34
     defaultConfig {
         applicationId "com.jeremyliao.livedatabus"
-        minSdkVersion 14
-        targetSdkVersion 27
+        minSdkVersion 19
+        targetSdkVersion 34
         versionCode 1
         versionName "1.0"
         testInstrumentationRunner "android.support.test.runner.AndroidJUnitRunner"
@@ -24,14 +26,14 @@ android {
 
 dependencies {
     implementation fileTree(dir: 'libs', include: ['*.jar'])
-    implementation 'com.android.support:appcompat-v7:27.1.1'
-    implementation 'com.android.support.constraint:constraint-layout:1.1.2'
+    implementation libs.appcompat
+    implementation libs.constraintlayout
 
     //For Lifecycles, LiveData, and ViewModel
-    implementation "android.arch.lifecycle:extensions:1.1.1"
-    implementation "android.arch.lifecycle:viewmodel:1.1.1"
-    implementation "android.arch.lifecycle:livedata:1.1.1"
-    annotationProcessor "android.arch.lifecycle:compiler:1.1.1"
+    implementation libs.lifecycle.extensions
+    implementation libs.lifecycle.viewmodel
+    implementation libs.lifecycle.livedata
+    annotationProcessor libs.lifecycle.compiler
 
     //liveeventbus
     implementation project(':liveeventbus')
@@ -41,11 +43,11 @@ dependencies {
     implementation project(':leb-processor-gson')
 
     //test
-    testImplementation 'junit:junit:4.12'
+    testImplementation libs.junit
 
-    androidTestImplementation 'com.android.support.test:runner:1.0.2'
-    androidTestImplementation 'com.android.support.test:rules:1.0.2'
-    androidTestImplementation 'com.android.support.test.espresso:espresso-core:3.0.2'
-    androidTestImplementation 'com.android.support.test.espresso:espresso-contrib:3.0.2'
-    androidTestImplementation 'com.android.support.test.espresso:espresso-idling-resource:3.0.2'
+    androidTestImplementation libs.runner
+    androidTestImplementation libs.espresso.core
+    androidTestImplementation libs.espresso.contrib
+    androidTestImplementation libs.espresso.idling.resource
+
 }

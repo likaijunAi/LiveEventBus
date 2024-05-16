@@ -1,13 +1,15 @@
 package com.jeremyliao.lebapp.activity;
 
-import android.arch.lifecycle.Observer;
-import android.databinding.DataBindingUtil;
 import android.os.Bundle;
 import android.os.Handler;
-import android.support.annotation.Nullable;
-import android.support.v7.app.AppCompatActivity;
 import android.view.View;
 import android.widget.Toast;
+
+import androidx.annotation.Nullable;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.databinding.DataBindingUtil;
+import androidx.lifecycle.LifecycleOwner;
+import androidx.lifecycle.Observer;
 
 import com.jeremyliao.lebapp.LiveEventBusDemo;
 import com.jeremyliao.lebapp.R;
@@ -31,7 +33,7 @@ public class PostDelayActivity extends AppCompatActivity {
 
         LiveEventBus
                 .get(KEY_TEST_DELAY_LIFE_LONG, String.class)
-                .observe(this, new Observer<String>() {
+                .observe((LifecycleOwner) this, new Observer<String>() {
                     @Override
                     public void onChanged(@Nullable String s) {
                         Toast.makeText(PostDelayActivity.this,
@@ -52,7 +54,7 @@ public class PostDelayActivity extends AppCompatActivity {
     public void testDelayWithLife(View view){
         LiveEventBus
                 .get(LiveEventBusDemo.KEY_TEST_DELAY_LIFE)
-                .postDelay(this,"Send Msg To Observer Delay 2s",2000);
+                .postDelay((LifecycleOwner) this,"Send Msg To Observer Delay 2s",2000);
         finish();
     }
 
@@ -60,7 +62,7 @@ public class PostDelayActivity extends AppCompatActivity {
         for(int i= 0;i< sendCount;i++){
             LiveEventBus
                     .get(KEY_TEST_DELAY_LIFE_LONG)
-                    .postDelay(this,"Send " + i + " Msg To Observer Delay 2s",2000);
+                    .postDelay((LifecycleOwner) this,"Send " + i + " Msg To Observer Delay 2s",2000);
         }
         new Handler().postDelayed(new Runnable() {
             @Override

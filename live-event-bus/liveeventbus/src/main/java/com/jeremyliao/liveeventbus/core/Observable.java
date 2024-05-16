@@ -1,8 +1,9 @@
 package com.jeremyliao.liveeventbus.core;
 
-import android.arch.lifecycle.LifecycleOwner;
-import android.arch.lifecycle.Observer;
-import android.support.annotation.NonNull;
+
+import androidx.annotation.NonNull;
+import androidx.lifecycle.LifecycleOwner;
+import androidx.lifecycle.Observer;
 
 /**
  * Created by liaohailiang on 2019-08-28.
@@ -114,4 +115,5 @@ public interface Observable<T> {
      * @param observer 观察者
      */
     void removeObserver(@NonNull Observer<T> observer);
+
 }

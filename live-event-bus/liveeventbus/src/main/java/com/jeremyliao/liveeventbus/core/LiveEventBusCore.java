@@ -2,18 +2,21 @@ package com.jeremyliao.liveeventbus.core;
 
 import android.app.Application;
 import android.arch.lifecycle.ExternalLiveData;
-import android.arch.lifecycle.Lifecycle;
-import android.arch.lifecycle.LifecycleOwner;
-import android.arch.lifecycle.LiveData;
-import android.arch.lifecycle.Observer;
+import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
 import android.os.Build;
 import android.os.Handler;
 import android.os.Looper;
-import android.support.annotation.MainThread;
-import android.support.annotation.NonNull;
-import android.support.annotation.Nullable;
+
+import androidx.annotation.MainThread;
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import androidx.lifecycle.Lifecycle;
+import androidx.lifecycle.LifecycleOwner;
+import androidx.lifecycle.LiveData;
+import androidx.lifecycle.MutableLiveData;
+import androidx.lifecycle.Observer;
 
 import com.jeremyliao.liveeventbus.ipc.consts.IpcConst;
 import com.jeremyliao.liveeventbus.ipc.core.ProcessorManager;
@@ -123,7 +126,11 @@ public final class LiveEventBusCore {
         if (application != null) {
             IntentFilter intentFilter = new IntentFilter();
             intentFilter.addAction(IpcConst.ACTION);
-            application.registerReceiver(receiver, intentFilter);
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                application.registerReceiver(receiver, intentFilter, Context.RECEIVER_EXPORTED);
+            }else {
+                application.registerReceiver(receiver, intentFilter);
+            }
             isRegisterReceiver = true;
         }
     }
@@ -390,7 +397,7 @@ public final class LiveEventBusCore {
         @MainThread
         private void observeInternal(@NonNull LifecycleOwner owner, @NonNull Observer<T> observer) {
             ObserverWrapper<T> observerWrapper = new ObserverWrapper<>(observer);
-            observerWrapper.preventNextEvent = liveData.getVersion() > ExternalLiveData.START_VERSION;
+            observerWrapper.preventNextEvent = liveData.isInitialized();
             liveData.observe(owner, observerWrapper);
             logger.log(Level.INFO, "observe observer: " + observerWrapper + "(" + observer + ")"
                     + " on owner: " + owner + " with key: " + key);
@@ -407,7 +414,7 @@ public final class LiveEventBusCore {
         @MainThread
         private void observeForeverInternal(@NonNull Observer<T> observer) {
             ObserverWrapper<T> observerWrapper = new ObserverWrapper<>(observer);
-            observerWrapper.preventNextEvent = liveData.getVersion() > ExternalLiveData.START_VERSION;
+            observerWrapper.preventNextEvent = liveData.isInitialized();
             observerMap.put(observer, observerWrapper);
             liveData.observeForever(observerWrapper);
             logger.log(Level.INFO, "observe forever observer: " + observerWrapper + "(" + observer + ")"
@@ -442,13 +449,9 @@ public final class LiveEventBusCore {
                 this.key = key;
             }
 
-            @Override
-            protected Lifecycle.State observerActiveLevel() {
-                return lifecycleObserverAlwaysActive() ? Lifecycle.State.CREATED : Lifecycle.State.STARTED;
-            }
 
             @Override
-            public void removeObserver(@NonNull Observer<T> observer) {
+            public void removeObserver(@NonNull Observer<? super T> observer) {
                 super.removeObserver(observer);
                 if (autoClear() && !liveData.hasObservers()) {
                     LiveEventBusCore.get().bus.remove(key);
@@ -564,7 +567,7 @@ public final class LiveEventBusCore {
             for (String key : bus.keySet()) {
                 sb.append("Event name: " + key).append("\n");
                 ExternalLiveData liveData = bus.get(key).liveData;
-                sb.append("\tversion: " + liveData.getVersion()).append("\n");
+//                sb.append("\tversion: " + liveData.getVersion()).append("\n");
                 sb.append("\thasActiveObservers: " + liveData.hasActiveObservers()).append("\n");
                 sb.append("\thasObservers: " + liveData.hasObservers()).append("\n");
                 sb.append("\tActiveCount: " + getActiveCount(liveData)).append("\n");

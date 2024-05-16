@@ -1,8 +1,9 @@
 package com.jeremyliao.lebapp.activity;
 
-import android.databinding.DataBindingUtil;
 import android.os.Bundle;
-import android.support.v7.app.AppCompatActivity;
+
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.databinding.DataBindingUtil;
 
 import com.jeremyliao.lebapp.LiveEventBusDemo;
 import com.jeremyliao.lebapp.R;
@@ -24,10 +25,6 @@ public class ObserverActiveLevelActivity extends AppCompatActivity {
                 .lifecycleObserverAlwaysActive(false);
     }
 
-    @Override
-    protected void onDestroy() {
-        super.onDestroy();
-    }
 
     public void sendMsgToPrevent() {
         LiveEventBus

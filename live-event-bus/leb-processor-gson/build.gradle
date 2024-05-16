@@ -3,11 +3,14 @@ plugins {
 }
 
 android {
-    compileSdkVersion 27
+
+
+    namespace "com.jeremyliao.liveeventbus.processor.gson"
+    compileSdk 34
 
     defaultConfig {
         minSdkVersion 14
-        targetSdkVersion 27
+        targetSdkVersion 34
         versionCode 1
         versionName "1.0"
     }
@@ -25,5 +28,5 @@ dependencies {
     compileOnly project(':liveeventbus')
 //    compileOnly 'io.github.jeremyliao:live-event-bus:1.7.3.1'
 
-    implementation "com.google.code.gson:gson:2.8.6"
+    implementation libs.gson
 }
